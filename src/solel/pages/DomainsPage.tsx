@@ -7,14 +7,16 @@
 import { useMemo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { Check, ChevronRight, Loader2, Minus, Plus, TriangleAlert, X } from 'lucide-react';
 import { ListError, ListSpinner } from '@/components/lists/ListStates';
 import { Button } from '@/components/ui/button';
-import { useJmapList, useJmapObject } from '@/data/objects';
+import { jmapKeys } from '@/data/keys';
+import { useJmapObject } from '@/data/objects';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useCanAccess, useHasObjectPermission, usePermissionCheckers } from '@/hooks/usePermissions';
 import { errorMessage } from '@/lib/jmapErrors';
+import { jmapQueryAndGet } from '@/services/jmap/client';
 import { cn } from '@/lib/utils';
 import type { PageProps } from '@/extensions/types';
 import { checkRecords, parseZone, RESOLVER, wantedRecords, type CheckedRecord, type WantedRecord } from '../dns';
@@ -27,7 +29,10 @@ const PREFIX = 'sysDomain';
 const ZONE_VIEW = 'x:Domain/DomainZone';
 /** Which sheet is open, kept in the address so Back closes it. */
 const OPEN = 'open';
-const MOST = 100;
+/** How many domains one request brings. "Show more" brings the next lot. */
+const AT_ONCE = 100;
+/** Past this many, a row waits to be opened before its records are looked up, so the list isn't a flood of lookups. */
+const LOOK_UP_AT_MOST = 20;
 
 interface Domain {
   id: string;
@@ -38,15 +43,16 @@ interface Domain {
 
 type Dns =
   | { state: 'none' }
+  | { state: 'waiting' }
   | { state: 'checking' }
   | { state: 'failed' }
   | { state: 'done'; records: CheckedRecord[]; bad: number };
 
-function useDns(domain: Domain): Dns & { again: () => void; busy: boolean } {
+function useDns(domain: Domain, lookUp = true): Dns & { again: () => void; busy: boolean } {
   const query = useQuery({
     queryKey: ['solel', 'dns', domain.name, domain.wanted],
     queryFn: ({ signal }) => checkRecords(domain.wanted, signal),
-    enabled: domain.wanted.length > 0,
+    enabled: lookUp && domain.wanted.length > 0,
     staleTime: 5 * 60_000,
     retry: 1,
   });
@@ -58,6 +64,7 @@ function useDns(domain: Domain): Dns & { again: () => void; busy: boolean } {
     return { state: 'done', records: query.data, bad, again, busy };
   }
   if (query.isError) return { state: 'failed', again, busy };
+  if (!lookUp) return { state: 'waiting', again, busy };
   return { state: 'checking', again, busy };
 }
 
@@ -75,15 +82,17 @@ function DomainRow({
   open,
   signIn,
   canCount,
+  lookUp,
 }: {
   domain: Domain;
   to: string;
   open: boolean;
   signIn: string | null;
   canCount: boolean;
+  lookUp: boolean;
 }) {
   const { t } = useTranslation();
-  const dns = useDns(domain);
+  const dns = useDns(domain, lookUp || open);
   const mailboxes = useCount('x:Account', { enabled: canCount, filter: { domainId: domain.id, '@type': 'User' } });
 
   const about = [
@@ -193,8 +202,12 @@ function DnsSheet({
 
   let status: string;
   if (dns.state === 'none') status = t('solel.domains.sheet.none', 'This server hasn’t listed any for it yet.');
-  else if (dns.state === 'checking') status = t('solel.domains.sheet.checking', 'Looking them up now.');
+  else if (dns.state === 'checking' || dns.state === 'waiting')
+    status = t('solel.domains.sheet.checking', 'Looking them up now.');
   else if (dns.state === 'failed') status = t('solel.domains.sheet.failed', 'They couldn’t be looked up just now.');
+  else if (dns.bad === 1 && count === 1) status = t('solel.domains.sheet.badOnly', 'It needs a look.');
+  else if (dns.bad === 1)
+    status = t('solel.domains.sheet.badOne', 'One of the {{all}} needs a look.', { all: WORDS[count] || count });
   else if (dns.bad > 0) {
     status = t('solel.domains.sheet.bad', '{{bad}} of the {{all}} need a look.', {
       bad: WORDS[dns.bad] ? WORDS[dns.bad].charAt(0).toUpperCase() + WORDS[dns.bad].slice(1) : dns.bad,
@@ -236,7 +249,12 @@ function DnsSheet({
                 checked?.state === 'differs'
                   ? record.kind === 'dkim'
                     ? t('solel.domains.sheet.otherKey', 'Another key is published there.')
-                    : t('solel.domains.sheet.now', 'Now: {{value}}', { value: checked.published.join(', ') })
+                    : record.kind === 'spf' && checked.published.length > 1
+                      ? t(
+                          'solel.domains.sheet.manySpf',
+                          'More than one SPF record is published. There can be only one.',
+                        )
+                      : t('solel.domains.sheet.now', 'Now: {{value}}', { value: checked.published.join(', ') })
                   : null;
               return (
                 <tr key={`${record.kind} ${record.name}`} className="border-b border-border last:border-b-0">
@@ -314,10 +332,25 @@ export function DomainsPage({ viewName, section }: PageProps) {
   const canCreate = useHasObjectPermission(PREFIX, 'Create');
   const canCount = hasPermission('sysAccountQuery');
 
-  const listed = useJmapList(OBJECT, {
-    limit: MOST,
-    calculateTotal: true,
-    properties: ['id', 'name', 'enable', 'dnsZoneFile'],
+  // Every domain is reachable: the first lot, then the next on "Show more", each starting after the last one shown.
+  const listed = useInfiniteQuery({
+    queryKey: [...jmapKeys.lists(OBJECT), 'solel-domains'],
+    queryFn: ({ pageParam, signal }) =>
+      jmapQueryAndGet(
+        OBJECT,
+        { limit: AT_ONCE, calculateTotal: true, ...(pageParam ? { anchor: pageParam, anchorOffset: 1 } : {}) },
+        ['id', 'name', 'enable', 'dnsZoneFile'],
+        { signal },
+      ),
+    initialPageParam: null as string | null,
+    getNextPageParam: (last, pages) => {
+      const ids = last.query.ids;
+      if (ids.length === 0) return undefined;
+      const got = pages.reduce((sum, page) => sum + page.query.ids.length, 0);
+      const more = typeof last.query.total === 'number' ? got < last.query.total : ids.length >= AT_ONCE;
+      return more ? ids[ids.length - 1] : undefined;
+    },
+    staleTime: 0,
   });
   // How people sign in is one setting for the whole server, which not everyone who sees domains may read.
   const canReadSignIn = hasPermission('sysAuthenticationGet');
@@ -337,17 +370,21 @@ export function DomainsPage({ viewName, section }: PageProps) {
 
   const domains: Domain[] = useMemo(
     () =>
-      (listed.data?.list ?? []).map((item) => {
-        const name = typeof item.name === 'string' ? item.name : String(item.id);
-        const zone = typeof item.dnsZoneFile === 'string' ? item.dnsZoneFile : '';
-        return { id: String(item.id), name, on: item.enable !== false, wanted: wantedRecords(name, parseZone(zone)) };
+      (listed.data?.pages ?? []).flatMap((page) => {
+        const byId = new Map(page.list.map((item) => [String(item.id), item]));
+        return page.query.ids.flatMap((id) => {
+          const item = byId.get(id);
+          if (!item) return [];
+          const name = typeof item.name === 'string' ? item.name : id;
+          const zone = typeof item.dnsZoneFile === 'string' ? item.dnsZoneFile : '';
+          return [{ id, name, on: item.enable !== false, wanted: wantedRecords(name, parseZone(zone)) }];
+        });
       }),
     [listed.data],
   );
   const openId = params.get(OPEN);
   const open = domains.find((domain) => domain.id === openId) ?? null;
-  const more =
-    listed.data?.total != null && listed.data.total > domains.length ? listed.data.total - domains.length : 0;
+  const lookUp = domains.length <= LOOK_UP_AT_MOST;
 
   const close = () => {
     const row = open ? `domain-${open.id}` : null;
@@ -398,18 +435,19 @@ export function DomainsPage({ viewName, section }: PageProps) {
                     open={open?.id === domain.id}
                     signIn={signIn}
                     canCount={canCount}
+                    lookUp={lookUp}
                   />
                 </div>
               ))}
             </RowGroup>
           ))}
-        {more > 0 && (
-          <p className="text-[13px] leading-[1.5] text-dim">
-            {t('solel.domains.more', 'Only the first {{shown}} are listed here; there are {{count}} more.', {
-              shown: domains.length,
-              count: more,
-            })}
-          </p>
+        {listed.hasNextPage && (
+          <div>
+            <Button variant="outline" disabled={listed.isFetchingNextPage} onClick={() => void listed.fetchNextPage()}>
+              {listed.isFetchingNextPage && <Loader2 aria-hidden="true" className="animate-spin" />}
+              {t('solel.domains.more', 'Show more')}
+            </Button>
+          </div>
         )}
       </div>
     </WithSheet>

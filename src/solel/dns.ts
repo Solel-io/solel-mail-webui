@@ -137,7 +137,8 @@ export function judge(wanted: WantedRecord, answers: string[]): CheckedRecord {
         const terms = spfTerms(record);
         return spfTerms(wanted.suggested).every((term) => terms.includes(term));
       };
-      state = published.some(names) ? 'found' : published.length > 0 ? 'differs' : 'missing';
+      // Two SPF records at one name is an error for whoever receives the mail, even when one of them is right.
+      state = published.length === 0 ? 'missing' : published.length === 1 && names(published[0]) ? 'found' : 'differs';
       break;
     }
     case 'dkim': {
