@@ -1,13 +1,16 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useAccountStore } from '@/stores/accountStore';
 import { useSchemaStore } from '@/stores/schemaStore';
 import { useIsCommunity, usePermissionCheckers } from '@/hooks/usePermissions';
-import { isLinkEnterprise, isLinkVisible, visibleLayouts } from '@/lib/layout';
+import { findFirstAccessibleLinkInLayout, isLinkEnterprise, isLinkVisible, visibleLayouts } from '@/lib/layout';
 import { sectionLandingLink } from '@/lib/lastVisited';
 import type { Layout } from '@/types/schema';
 import { viewPath } from './navTree';
@@ -22,8 +25,14 @@ export function useLayoutNavigation() {
 
   return {
     layouts,
-    isVisible: (viewName: string) => !schema || isLinkVisible(schema, viewName, canGet, hasPermission),
-    isLocked: (viewName: string) => isCommunity && !!schema && isLinkEnterprise(schema, viewName),
+    isVisible: (viewName: string) =>
+      !schema ||
+      (isLinkVisible(schema, viewName, canGet, hasPermission) && !(isCommunity && isLinkEnterprise(schema, viewName))),
+    firstPath: (layout: Layout): string | null => {
+      if (!schema) return null;
+      const link = findFirstAccessibleLinkInLayout(schema, layout, edition, canGet, hasPermission);
+      return link ? viewPath(layout.name, link) : null;
+    },
     landingPath: (layout: Layout): string | null => {
       if (!schema) return null;
       const link = sectionLandingLink(schema, layout, edition, canGet, hasPermission);

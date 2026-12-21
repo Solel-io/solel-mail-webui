@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { lazy, Suspense, useEffect, useMemo, type ReactNode } from 'react';
@@ -13,8 +16,6 @@ import { useAccountStore } from '@/stores/accountStore';
 import { useUIStore } from '@/stores/uiStore';
 import { useSessionInit } from '@/data/session';
 import { errorMessage } from '@/lib/jmapErrors';
-import { TopBar } from '@/components/layout/TopBar';
-import { Sidebar } from '@/components/layout/Sidebar';
 import { MainContent } from '@/components/layout/MainContent';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 import { LoadingFallback } from '@/components/common/LoadingFallback';
@@ -31,35 +32,51 @@ import { friendlyName } from '@/hooks/useGlobalSearch';
 import { rememberLastVisited, sectionLandingLink } from '@/lib/lastVisited';
 import { parseAdminRoute } from '@/lib/adminRoute';
 import { resolveObject } from '@/lib/schemaResolver';
-import { Button } from '@/components/ui/button';
+import { getBasePath } from '@/lib/basePath';
+import { Bar } from '@/solel/Bar';
+import { Door, DoorLine } from '@/solel/Door';
+import { Foot } from '@/solel/Foot';
+import { areaLabel, partLabel, SETTINGS_VIEW } from '@/solel/labels';
+import { FootParts, SideParts } from '@/solel/Parts';
+import { ACCOUNT_AREA, SERVER_AREA, SETTINGS_AREA } from '@/solel/shape';
+import { signOut } from '@/solel/signIn';
+import { ChevronLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const BootstrapWizard = lazy(() =>
   import('@/components/bootstrap/BootstrapWizard').then((m) => ({ default: m.BootstrapWizard })),
 );
 
+/** A page for when the session is signed in but can't be used: say so, offer the next step and a way out. */
 function SessionAlert({ title, detail, children }: { title: string; detail: string; children?: ReactNode }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const logout = useAuthStore((s) => s.logout);
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div role="alert" className="max-w-xl px-4 text-center">
-        <h1 className="page-title text-destructive">{title}</h1>
-        <p className="mt-2 text-muted-foreground">{detail}</p>
-        <div className="mt-4 flex justify-center gap-2">
-          {children}
-          <Button
-            variant="outline"
-            onClick={() => {
-              logout();
-              navigate('/login');
-            }}
-          >
-            {t('logout', 'Logout')}
-          </Button>
-        </div>
+    <Door role="alert" title={title} lede={detail}>
+      <div className="flex flex-col gap-4">
+        {children}
+        <DoorLine label={t('solel.signOut', 'Sign out')} onGo={() => signOut(navigate)} />
       </div>
-    </div>
+    </Door>
+  );
+}
+
+/** Which area a visitor lands in when they ask for none: the server for /admin, their mailbox otherwise. */
+function preferredArea(): string {
+  return getBasePath().endsWith('/admin') ? SERVER_AREA : ACCOUNT_AREA;
+}
+
+/** On a setting's page, the way back to the list of every setting. */
+function BackToSettings() {
+  const { t } = useTranslation();
+  return (
+    <Link
+      to={`/${SERVER_AREA}/${SETTINGS_VIEW}`}
+      className="-ml-1 mb-1 inline-flex h-11 items-center gap-1 rounded-sm pr-2 text-sm font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:h-9"
+    >
+      <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+      {t('solel.settings.title', 'Settings')}
+    </Link>
   );
 }
 
@@ -78,7 +95,6 @@ export default function AdminPanel() {
   const edition = useAccountStore((s) => s.edition);
   const activeAccountId = useAuthStore((s) => s.activeAccountId);
   const setActiveSection = useUIStore((s) => s.setActiveSection);
-  const sidebarOpen = useUIStore((s) => s.sidebarOpen);
   const canViewBootstrap = useCanAccess('x:Bootstrap');
   const { canGet, hasPermission: hasPerm } = usePermissionCheckers();
 
@@ -86,30 +102,21 @@ export default function AdminPanel() {
 
   const searchIndex = useSchemaStore((s) => s.searchIndex);
   const pageTitle = useMemo(() => {
-    if (!section) return t('dashboard.title', 'Dashboard');
-    if (!viewName) return section;
+    if (!section) return 'Solel//mail';
+    if (!viewName) return areaLabel(section);
     let label: string | undefined;
-    // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
-    // SPDX-License-Identifier: LicenseRef-SEL
-    if (viewName.startsWith('Dashboard/')) {
-      const dashboardId = viewName.slice('Dashboard/'.length);
-      label = schema?.dashboards?.find((dashboard) => dashboard.id === dashboardId)?.label;
-    }
-    // SPDX-SnippetEnd
-    if (label === undefined) {
-      for (const entry of searchIndex) {
-        if (entry.type !== 'link' || entry.viewName !== viewName) continue;
-        if (entry.section === section) {
-          label = entry.text;
-          break;
-        }
-        label ??= entry.text;
+    for (const entry of searchIndex) {
+      if (entry.type !== 'link' || entry.viewName !== viewName) continue;
+      if (entry.section === section) {
+        label = entry.text;
+        break;
       }
+      label ??= entry.text;
     }
-    const name = label ?? friendlyName(viewName);
-    const title = id === 'new' ? t('form.createTitle', 'Create {{name}}', { name }) : name;
-    return `${title} · ${section}`;
+    const name = partLabel(viewName, label ?? friendlyName(viewName));
+    const one = schema?.lists[viewName]?.singularName ?? name;
+    const title = id === 'new' ? t('form.createTitle', 'Create {{name}}', { name: one }) : name;
+    return title === areaLabel(section) ? title : `${title} · ${areaLabel(section)}`;
   }, [section, viewName, id, searchIndex, schema, t]);
 
   useDocumentTitle(pageTitle);
@@ -124,15 +131,17 @@ export default function AdminPanel() {
     if (!init.isSuccess || !schema) return;
     if (isBootstrapMode) return;
     const layouts = visibleLayouts(schema, canGet, hasPerm);
+    const preferred = preferredArea();
+    const byPreference = [...layouts].sort((a, b) => Number(b.name === preferred) - Number(a.name === preferred));
     const pickDefault = (): { layoutName: string; link: string | null } | null => {
-      for (const layout of layouts) {
+      for (const layout of byPreference) {
         const link = findFirstAccessibleLinkInLayout(schema, layout, edition, canGet, hasPerm);
         if (link) return { layoutName: layout.name, link };
       }
-      if (layouts[0]) {
+      if (byPreference[0]) {
         return {
-          layoutName: layouts[0].name,
-          link: findFirstVisibleLinkInLayout(schema, layouts[0], canGet, hasPerm),
+          layoutName: byPreference[0].name,
+          link: findFirstVisibleLinkInLayout(schema, byPreference[0], canGet, hasPerm),
         };
       }
       return null;
@@ -191,10 +200,8 @@ export default function AdminPanel() {
 
   if (init.isError) {
     return (
-      <SessionAlert title={t('errors.loadSchemaFailed')} detail={errorMessage(init.error)}>
-        <Button onClick={() => void init.refetch()} disabled={init.isFetching}>
-          {t('common.retry', 'Retry')}
-        </Button>
+      <SessionAlert title={t('solel.door.noSession', 'That didn’t load.')} detail={errorMessage(init.error)}>
+        <DoorLine label={t('solel.door.again', 'Try again')} busy={init.isFetching} onGo={() => void init.refetch()} />
       </SessionAlert>
     );
   }
@@ -214,28 +221,35 @@ export default function AdminPanel() {
   if (hasNoVisiblePages) {
     return (
       <SessionAlert
-        title={t('errors.noAccessiblePages', 'You do not have access to any page of the admin panel.')}
+        title={t('solel.door.nothing', 'Nothing here is yours to open.')}
         detail={t(
-          'errors.noAccessiblePagesDetail',
-          'This session grants none of the permissions the panel pages need. If you signed in through OAuth, check the scopes the application requests.',
+          'solel.door.nothingMore',
+          'You’re signed in, but this account can’t open any page of Solel//mail. Whoever looks after the server can change that.',
         )}
       />
     );
   }
 
+  const onSetting = section === SETTINGS_AREA && !id && schema.layouts.some((layout) => layout.name === SERVER_AREA);
+
   return (
     <div className="flex min-h-screen flex-col">
-      <TopBar />
-      <div className="flex flex-1">
-        <Sidebar />
-        <main
-          className={`min-w-0 flex-1 px-3 pb-28 pt-2 transition-[margin] sm:px-5 ${sidebarOpen ? 'md:ml-[252px]' : ''}`}
-        >
-          <ErrorBoundary key={activeAccountId ?? 'none'}>
-            <MainContent viewName={viewName} id={id} section={section} />
-          </ErrorBoundary>
-        </main>
+      <Bar />
+      <div className="app-main">
+        <div className="app-grid">
+          <SideParts />
+          <div className="min-w-0">
+            <main>
+              {onSetting && <BackToSettings />}
+              <ErrorBoundary key={activeAccountId ?? 'none'}>
+                <MainContent viewName={viewName} id={id} section={section} />
+              </ErrorBoundary>
+            </main>
+            <FootParts />
+          </div>
+        </div>
       </div>
+      <Foot className="px-5 pb-5 pt-3 md:px-14 md:pb-6 md:pt-4" />
     </div>
   );
 }

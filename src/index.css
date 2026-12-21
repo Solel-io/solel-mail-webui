@@ -1,165 +1,190 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/plus-jakarta-sans';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Solel//mail: Daybreak's colours ("White heat"). Light is paper and ink, dark is night. */
 :root {
-  --background: #f5f2ec;
-  --foreground: #1c1a17;
+  --background: #fbf5ef;
+  --foreground: #1a120d;
 
-  --card: #fffdf9;
-  --card-foreground: #1c1a17;
+  --card: #ffffff;
+  --card-foreground: #1a120d;
 
-  --popover: #fffdf9;
-  --popover-foreground: #1c1a17;
+  --popover: #ffffff;
+  --popover-foreground: #1a120d;
 
-  --field: #fffdf9;
+  --field: #ffffff;
 
-  --primary: #db2d54;
-  --primary-hover: #c12148;
-  --primary-foreground: #ffffff;
-  --brand-text: #bf1f45;
+  --primary: #ff5b1f;
+  --primary-hover: #f04a10;
+  --primary-foreground: #1a0d07;
+  --brand-text: #b83a0a;
+  --flare: #ff5b1f;
 
-  --secondary: #efe9df;
-  --secondary-foreground: #1c1a17;
+  --secondary: #f3ece2;
+  --secondary-foreground: #1a120d;
 
-  --muted: #efe9df;
-  --muted-strong: #e7e0d4;
-  --muted-foreground: #5a534b;
-  --dim: #6b645b;
+  --muted: #f3ece2;
+  --muted-strong: #eadbd0;
+  --muted-foreground: #5e4c40;
+  --dim: #7a5e4e;
+  --quiet: rgb(26 18 13 / 0.05);
+  --icon-quiet: #8a7466;
 
-  --accent: #efe9df;
-  --accent-foreground: #1c1a17;
+  --accent: #f3ece2;
+  --accent-foreground: #1a120d;
 
-  --highlight: #fbe7ea;
-  --highlight-strong: #f7d5db;
-  --highlight-foreground: #bf1f45;
+  --highlight: #ffe9dc;
+  --highlight-strong: #ffe1ce;
+  --highlight-foreground: #b83a0a;
 
-  --clay: #ecdcc8;
-  --clay-foreground: #1c1a17;
-  --clay-muted: #6e5d4b;
+  --clay: #f3ece2;
+  --clay-foreground: #1a120d;
+  --clay-muted: #5e4c40;
 
-  --ink: #1c1a17;
-  --ink-2: #2a2723;
-  --ink-foreground: #f3eee7;
-  --ink-muted: #b9b0a5;
+  --ink: #1a120d;
+  --ink-2: #3a2a20;
+  --ink-foreground: #fbf5ef;
+  --ink-muted: #eadbd0;
   --ink-edge: rgb(255 255 255 / 0);
-  --ink-accent: #ff8199;
-  --ink-danger: #ff9d78;
-  --ink-success: #6fcf97;
-  --overlay: rgb(28 26 23 / 0.45);
+  --ink-accent: #ff9a66;
+  --ink-danger: #ffb4a8;
+  --ink-success: #6fd3a0;
+  --overlay: rgb(26 18 13 / 0.32);
 
-  --destructive: #c2410c;
-  --destructive-hover: #a8380a;
-  --destructive-soft: #fde8dc;
-  --destructive-text: #ae3a0b;
+  --destructive: #b42318;
+  --destructive-hover: #9a1d13;
+  --destructive-soft: #fbe6e2;
+  --destructive-text: #b42318;
   --destructive-foreground: #ffffff;
 
-  --success: #2b7549;
-  --success-soft: #e1f0e4;
-  --warning: #975c06;
-  --warning-soft: #fbefd2;
-  --info: #2563a8;
-  --info-soft: #e1ebf6;
+  --success: #1f6e46;
+  --success-soft: #dff1e6;
+  --success-dot: #22a05a;
+  --warning: #8a5a0a;
+  --warning-soft: #fcedd3;
+  --info: #3a4fa8;
+  --info-soft: #e6eafa;
 
-  --border: rgb(28 26 23 / 0.09);
-  --input: rgb(28 26 23 / 0.16);
-  --ring: #bf1f45;
+  --border: rgb(26 18 13 / 0.1);
+  --border-strong: rgb(26 18 13 / 0.14);
+  --input: rgb(26 18 13 / 0.48);
+  --ring: #b83a0a;
+  --halo: rgb(255 91 31 / 0.18);
 
-  --radius: 0.75rem;
+  --radius: 0.5625rem;
 
-  --shadow-c: rgb(62 44 26 / 0.2);
-  --shadow-c2: rgb(62 44 26 / 0.05);
+  --avatar: #ffe1ce;
+  --avatar-foreground: #8a2c08;
+
+  --shadow-c: rgb(120 50 20 / 0.16);
+  --shadow-c2: rgb(120 50 20 / 0.06);
   --hi: rgb(255 255 255 / 0);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px rgb(255 91 31 / 0.3);
 
-  --chart-1: #2a9d8f;
-  --chart-2: #db2d54;
-  --chart-3: #d9822b;
-  --chart-4: #4a3f8f;
-  --chart-5: #8b7e6e;
+  --chart-1: #ff5b1f;
+  --chart-2: #1f6e46;
+  --chart-3: #f2a33a;
+  --chart-4: #3a4fa8;
+  --chart-5: #8a7466;
 }
 
 .dark {
-  --background: #121213;
-  --foreground: #f2f2f3;
+  --background: #0b0807;
+  --foreground: #f6efe9;
 
-  --card: #1f1f22;
-  --card-foreground: #f2f2f3;
+  --card: #14100d;
+  --card-foreground: #f6efe9;
 
-  --popover: #232326;
-  --popover-foreground: #f2f2f3;
+  --popover: #1c1612;
+  --popover-foreground: #f6efe9;
 
-  --field: #18181a;
+  --field: #14100d;
 
-  --primary: #db2d54;
-  --primary-hover: #e8476b;
-  --primary-foreground: #ffffff;
-  --brand-text: #ff8199;
+  --primary: #ff5b1f;
+  --primary-hover: #ff7a45;
+  --primary-foreground: #1a0d07;
+  --brand-text: #ff8a55;
+  --flare: #ff5b1f;
 
-  --secondary: #2a2a2e;
-  --secondary-foreground: #f2f2f3;
+  --secondary: #1c1612;
+  --secondary-foreground: #f6efe9;
 
-  --muted: #2a2a2e;
-  --muted-strong: #323237;
-  --muted-foreground: #b5b5ba;
-  --dim: #9e9ea4;
+  --muted: #1c1612;
+  --muted-strong: #2a211b;
+  --muted-foreground: #bfb2a8;
+  --dim: #9c8f85;
+  --quiet: rgb(255 255 255 / 0.06);
+  --icon-quiet: #8e8279;
 
-  --accent: #2a2a2e;
-  --accent-foreground: #f2f2f3;
+  --accent: #1c1612;
+  --accent-foreground: #f6efe9;
 
-  --highlight: #2f1a21;
-  --highlight-strong: #45212d;
-  --highlight-foreground: #ff8199;
+  --highlight: #3a1d10;
+  --highlight-strong: #5a2410;
+  --highlight-foreground: #ff8a55;
 
-  --clay: #33291f;
-  --clay-foreground: #f2f2f3;
-  --clay-muted: #c4b5a5;
+  --clay: #1c1612;
+  --clay-foreground: #f6efe9;
+  --clay-muted: #bfb2a8;
 
-  --ink: #0b0b0c;
-  --ink-2: #1b1b1e;
-  --ink-foreground: #f2f2f3;
-  --ink-muted: #ababb1;
+  --ink: #14100d;
+  --ink-2: #2a211b;
+  --ink-foreground: #f6efe9;
+  --ink-muted: #bfb2a8;
   --ink-edge: rgb(255 255 255 / 0.16);
-  --ink-accent: #ff8199;
-  --ink-danger: #ff9d78;
-  --ink-success: #6fcf97;
+  --ink-accent: #ff9a66;
+  --ink-danger: #ff8a7a;
+  --ink-success: #5bd08f;
   --overlay: rgb(0 0 0 / 0.7);
 
-  --destructive: #e0602f;
-  --destructive-hover: #ea7246;
-  --destructive-soft: #3a2119;
-  --destructive-text: #ea7246;
+  --destructive: #d9402f;
+  --destructive-hover: #e4574a;
+  --destructive-soft: #2b1512;
+  --destructive-text: #ff8a7a;
   --destructive-foreground: #ffffff;
 
-  --success: #6fcf97;
-  --success-soft: #1b2e23;
-  --warning: #f2c46d;
-  --warning-soft: #332a17;
-  --info: #7fb3ec;
-  --info-soft: #1a2633;
+  --success: #5bd08f;
+  --success-soft: #12261b;
+  --success-dot: #22a05a;
+  --warning: #f2a33a;
+  --warning-soft: #2b2010;
+  --info: #9fb2f2;
+  --info-soft: #171c33;
 
-  --border: rgb(255 255 255 / 0.08);
-  --input: rgb(255 255 255 / 0.14);
-  --ring: #ff8199;
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --input: rgb(255 255 255 / 0.36);
+  --ring: #ff8a55;
+  --halo: rgb(255 91 31 / 0.24);
 
-  --shadow-c: rgb(0 0 0 / 0.72);
+  --avatar: #5a2410;
+  --avatar-foreground: #ffc7a8;
+
+  --shadow-c: rgb(0 0 0 / 0.6);
   --shadow-c2: rgb(0 0 0 / 0.3);
   --hi: rgb(255 255 255 / 0.045);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.35);
 
-  --chart-1: #4cc3b3;
-  --chart-2: #ff5c7f;
-  --chart-3: #f0a35a;
-  --chart-4: #a99bf0;
-  --chart-5: #9e9ea4;
+  --chart-1: #ff7a45;
+  --chart-2: #5bd08f;
+  --chart-3: #f2a33a;
+  --chart-4: #9fb2f2;
+  --chart-5: #8e8279;
 }
 
 @theme inline {
@@ -185,6 +210,14 @@
   --color-muted-strong: var(--muted-strong);
   --color-muted-foreground: var(--muted-foreground);
   --color-dim: var(--dim);
+  --color-quiet: var(--quiet);
+  --color-icon-quiet: var(--icon-quiet);
+  --color-flare: var(--flare);
+  --color-border-strong: var(--border-strong);
+  --color-halo: var(--halo);
+  --color-avatar: var(--avatar);
+  --color-avatar-foreground: var(--avatar-foreground);
+  --color-success-dot: var(--success-dot);
 
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -240,18 +273,18 @@
   --shadow-lift: inset 0 1px 0 var(--hi), 0 2px 4px var(--shadow-c2), 0 22px 40px -22px var(--shadow-c);
   --shadow-pop: inset 0 1px 0 var(--hi), 0 2px 6px var(--shadow-c2), 0 26px 50px -16px var(--shadow-c);
   --shadow-ink: inset 0 0 0 1px var(--ink-edge), 0 2px 6px var(--shadow-c2), 0 26px 50px -16px var(--shadow-c);
-  --shadow-primary: 0 8px 20px -12px color-mix(in srgb, var(--primary) 80%, transparent);
+  --shadow-primary: var(--shadow-button);
 
-  --font-mono:
-    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --ease-bento: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme {
   --font-sans:
-    'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
 }
 
 @layer base {
@@ -271,11 +304,11 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
-  h1,
-  h2,
-  h3 {
+  h1 {
     @apply font-display;
   }
 
@@ -284,11 +317,20 @@
   }
 }
 
+/* Solel//mail pages are bare: a part of a page sits on the page itself, not on a card. */
 @utility tile {
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+/* Something that floats over the page (a notice, a dialog) keeps a raised ground. */
+@utility raised {
   background-color: var(--card);
   color: var(--card-foreground);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-tile);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 20px 50px var(--shadow-c);
 }
 
 @utility checker-light {
@@ -320,7 +362,7 @@
   transition: box-shadow 200ms var(--ease-bento);
 
   &:hover {
-    box-shadow: inset 0 0 0 1px var(--dim);
+    box-shadow: inset 0 0 0 1px var(--foreground);
   }
 
   &:focus-visible,
@@ -329,12 +371,35 @@
   &[data-state='open'] {
     outline: none;
     box-shadow:
-      inset 0 0 0 1.5px var(--ring),
-      0 0 0 4px var(--highlight);
+      inset 0 0 0 1.5px var(--primary-hover),
+      0 0 0 3px var(--halo);
   }
 
   &[aria-invalid='true'] {
     box-shadow: inset 0 0 0 1.5px var(--destructive);
+  }
+}
+
+/* The main button: ink on flare. */
+@utility btn-flare {
+  background-image: linear-gradient(180deg, #ff7a45, #f04a10);
+  color: #1a0d07;
+  font-weight: 700;
+  box-shadow: var(--shadow-button);
+
+  &:hover {
+    filter: brightness(1.04);
+  }
+}
+
+/* A quiet button: the page's raised ground with a fine edge. */
+@utility btn-quiet {
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--input);
   }
 }
 
@@ -357,26 +422,58 @@
   }
 }
 
+/* What a page says first: Unbounded, light and large. The sizes are the boards'. */
 @utility page-title {
   font-family: var(--font-display);
-  font-size: 1.3125rem;
-  line-height: 1.2;
-  letter-spacing: -0.024em;
-  font-weight: 720;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 300;
+  overflow-wrap: anywhere;
 
-  @media (width >= 40rem) {
-    font-size: 1.625rem;
-    line-height: 1.15;
-    letter-spacing: -0.028em;
+  @media (width >= 760px) {
+    font-size: 48px;
+  }
+
+  @media (width >= 1100px) {
+    font-size: 56px;
+  }
+
+  @media (width >= 2400px) {
+    font-size: 76px;
   }
 }
 
+/* The head of a page: its title and one line, then an ink rule. */
+@utility page-head {
+  padding-bottom: 20px;
+
+  @media (width >= 1100px) {
+    padding-bottom: 30px;
+  }
+
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--foreground);
+}
+
+/* The name over a group of rows. */
 @utility section-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+/* A Solel word mark in running text or the bar: lower case Unbounded, slashes in flare. */
+@utility wordmark {
   font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
-  font-weight: 680;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: lowercase;
+  white-space: nowrap;
 }
 
 @utility eyebrow {
@@ -388,9 +485,9 @@
   border-radius: 9999px;
   background: var(--highlight);
   color: var(--highlight-foreground);
-  font-family: var(--font-display);
-  font-size: 0.71875rem;
-  font-weight: 650;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.4;
 
   &::before {
@@ -399,5 +496,223 @@
     height: 6px;
     border-radius: 50%;
     background: var(--primary);
+  }
+}
+
+/* The frame of a page inside: room around it, and at the side of a wide page the list of parts. */
+@utility app-main {
+  flex: 1 1 auto;
+  padding: 8px 20px 40px;
+
+  @media (width >= 760px) {
+    padding: 32px 56px 56px;
+  }
+
+  @media (width >= 1100px) {
+    padding: 48px 56px 64px;
+  }
+
+  @media (width >= 2400px) {
+    padding: 96px 56px;
+  }
+}
+
+@utility app-grid {
+  margin: 0 auto;
+  max-width: 1240px;
+
+  @media (width >= 1100px) {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  @media (width >= 2400px) {
+    max-width: 2280px;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 96px;
+  }
+}
+
+/* The door: the bare page someone sees before they are inside (sign-in trouble, signed out, not found). */
+@utility door-stage {
+  padding: 36px 20px 24px;
+
+  @media (width >= 760px) {
+    padding: clamp(48px, 10.2vh, 120px) 56px 40px;
+  }
+
+  @media (width >= 1100px) {
+    padding: clamp(48px, 20vh, 180px) 56px 40px;
+  }
+}
+
+@utility door-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+
+  @media (width >= 760px) {
+    font-size: 56px;
+  }
+
+  @media (width >= 1100px) {
+    font-size: 76px;
+  }
+
+  @media (width >= 2400px) {
+    font-size: 96px;
+  }
+}
+
+@utility door-lede {
+  margin-top: 12px;
+  max-width: 46ch;
+  color: var(--muted-foreground);
+  font-size: 16px;
+  line-height: 1.45;
+
+  @media (width >= 760px) {
+    margin-top: 16px;
+    font-size: 19px;
+  }
+}
+
+@utility door-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--foreground);
+  font-size: 22px;
+  line-height: 1.3;
+
+  @media (width >= 760px) {
+    font-size: 36px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--flare);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.35s var(--ease-bento);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  &:focus-visible .door-go {
+    box-shadow:
+      var(--shadow-button),
+      0 0 0 3px var(--background),
+      0 0 0 5px var(--ring);
+  }
+
+  &:active .door-go {
+    transform: scale(0.96);
+    filter: brightness(0.93);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+@utility door-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-image: linear-gradient(180deg, #ff7a45, #f04a10);
+  color: #1a0d07;
+  box-shadow: var(--shadow-button);
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease;
+
+  & svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (width >= 760px) {
+    width: 60px;
+    height: 60px;
+
+    & svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+@utility door-ring {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2.5px solid rgb(26 13 7 / 0.25);
+  border-top-color: #1a0d07;
+  animation: spin 0.8s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 2.4s;
+  }
+}
+
+/* A part of a page starts at the page's own edge, whatever padding it asked for as a card. */
+.tile {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/*
+ * On a phone, anything to press is at least 44px tall. Ticks, switches and the days of a calendar keep their size;
+ * a small mark inside a pill keeps its size too and reaches further instead (data-reach).
+ */
+@layer base {
+  @media (width < 768px) {
+    :where(
+      button,
+      select,
+      [role='button'],
+      [role='tab'],
+      [role='combobox'],
+      [role='menuitem'],
+      [role='menuitemradio'],
+      [role='menuitemcheckbox'],
+      [role='option'],
+      input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'], [type='file'])
+    ):not([role='checkbox'], [role='switch'], [role='radio'], [data-reach], [data-slot='calendar'] *) {
+      min-height: 44px;
+    }
+
+    [data-reach] {
+      position: relative;
+    }
+
+    [data-reach]::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+    }
   }
 }

@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { Layout, LayoutItem, LayoutSubItem } from '@/types/schema';
@@ -44,11 +47,6 @@ export function viewPath(sectionName: string, viewName: string): string {
 export function pathMatchesView(pathname: string, sectionName: string, viewName: string): boolean {
   const base = viewPath(sectionName, viewName);
   if (pathname === base || pathname.startsWith(`${base}/`)) return true;
-  // SPDX-SnippetBegin
-  // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
-  // SPDX-License-Identifier: LicenseRef-SEL
-  if (viewName === 'CustomComponent/Dashboard' && pathname.startsWith(`/${sectionName}/Dashboard/`)) return true;
-  // SPDX-SnippetEnd
   return false;
 }
 

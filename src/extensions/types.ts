@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { ComponentType, LazyExoticComponent, ReactNode } from 'react';
@@ -36,9 +39,12 @@ export interface PageProps {
 export type PageComponent = LazyExoticComponent<ComponentType<PageProps>>;
 
 export interface PageGate {
-  permission: string;
+  /** A permission the person must hold. */
+  permission?: string;
   backingObject?: string;
   enterprise?: boolean;
+  /** An area the person must be able to open something in, for a page that only lists that area. */
+  layout?: string;
 }
 
 export type RouteMatch = { customComponent: string } | { viewPrefix: string };

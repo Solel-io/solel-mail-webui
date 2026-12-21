@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { Layout, LayoutSubItem, Schema } from '@/types/schema';
@@ -24,16 +27,17 @@ function checkSpecialLink(
   canGet?: CanGet,
 ): SpecialLinkInfo | null {
   const page = matchRoutePage(viewName);
-  if (!page && !viewName.startsWith(CUSTOM_COMPONENT_PREFIX)) return null;
-  const rule = page?.gate;
+  if (!page) return viewName.startsWith(CUSTOM_COMPONENT_PREFIX) ? { visible: false, enterprise: false } : null;
+  const rule = page.gate;
   if (!rule) return { visible: true, enterprise: false };
 
   const backing = rule.backingObject ? resolveObject(schema, rule.backingObject) : null;
   if (rule.backingObject && !backing) return { visible: false, enterprise: false };
 
-  const permitted = hasPerm ? hasPerm(rule.permission) : true;
+  const permitted = hasPerm && rule.permission ? hasPerm(rule.permission) : true;
   const readable = backing && canGet ? canGet(backing.permissionPrefix) : true;
-  return { visible: permitted && readable, enterprise: rule.enterprise ?? backing?.enterprise ?? false };
+  const listed = rule.layout && canGet ? layoutHasOther(schema, rule.layout, viewName, canGet, hasPerm) : true;
+  return { visible: permitted && readable && listed, enterprise: rule.enterprise ?? backing?.enterprise ?? false };
 }
 
 export function isLinkVisible(schema: Schema, viewName: string, canGet: CanGet, hasPerm?: HasPermission): boolean {
@@ -74,6 +78,24 @@ function findFirstLink(layout: Layout, accept: (viewName: string) => boolean): s
     }
   }
   return null;
+}
+
+/** True when the named area holds a page, other than `viewName` itself, that the person may open. */
+function layoutHasOther(
+  schema: Schema,
+  layoutName: string,
+  viewName: string,
+  canGet: CanGet,
+  hasPerm?: HasPermission,
+): boolean {
+  const layout = schema.layouts.find((candidate) => candidate.name === layoutName);
+  if (!layout) return false;
+  return (
+    findFirstLink(
+      layout,
+      (candidate) => candidate !== viewName && isLinkVisible(schema, candidate, canGet, hasPerm),
+    ) !== null
+  );
 }
 
 export function layoutContainsLink(layout: Layout, viewName: string): boolean {

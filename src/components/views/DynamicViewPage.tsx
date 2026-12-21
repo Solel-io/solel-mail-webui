@@ -1,13 +1,17 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { BackLink } from '@/solel/Page';
 import { useSchemaStore } from '@/stores/schemaStore';
 import { resolveObject, resolveList, getDisplayProperty } from '@/lib/schemaResolver';
 import { coerceLabel } from '@/lib/objectOptions';
@@ -51,7 +55,7 @@ export function DynamicViewPage({ viewName, objectId, accountId, renderers }: Dy
 
   if (error || !data || !schema) {
     return (
-      <div className="mx-auto max-w-5xl space-y-5 pt-3">
+      <div className="max-w-5xl space-y-5 pt-3">
         <Button variant="outline" size="sm" onClick={() => navigate(-1)}>
           <ArrowLeft aria-hidden="true" />
           {t('common.back', 'Back')}
@@ -90,18 +94,10 @@ export function DynamicViewPage({ viewName, objectId, accountId, renderers }: Dy
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      <div className="flex items-start gap-3.5 px-1 pb-1 pt-3">
-        <Button
-          variant="outline"
-          size="icon-lg"
-          className="shrink-0"
-          onClick={() => navigate(-1)}
-          aria-label={t('common.back', 'Back')}
-        >
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </Button>
-        <h1 className="page-title min-w-0 flex-1 break-words pt-1.5">{title}</h1>
+    <div className="max-w-5xl space-y-5">
+      <div className="page-head">
+        <BackLink label={t('common.back', 'Back')} onClick={() => navigate(-1)} />
+        <h1 className="page-title break-words">{title}</h1>
       </div>
 
       {Before && <Before {...panelProps} />}

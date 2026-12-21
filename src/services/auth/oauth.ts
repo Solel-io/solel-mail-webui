@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { getApiBaseUrl } from '@/services/api';
@@ -171,8 +174,19 @@ function getRedirectUri(): string {
   return `${window.location.origin}${basePath}/oauth/callback`;
 }
 
-export async function startAuthFlow(username: string, returnUrl?: string | null): Promise<void> {
-  const discovery = await discover(username);
+export interface AuthFlowOptions {
+  /** What discovery answered, when the caller has already asked. */
+  discovery?: DiscoveryResponse;
+  /** False sends no login hint, so the provider asks who is signing in. */
+  hint?: boolean;
+}
+
+export async function startAuthFlow(
+  username: string,
+  returnUrl?: string | null,
+  options: AuthFlowOptions = {},
+): Promise<void> {
+  const discovery = options.discovery ?? (await discover(username));
   const { authorization_endpoint, token_endpoint, end_session_endpoint } = discovery;
 
   const clientId = resolveOAuthClientId(discovery.client_id_metadata_document_supported === true);
@@ -223,8 +237,10 @@ export async function startAuthFlow(username: string, returnUrl?: string | null)
     code_challenge: codeChallenge,
     code_challenge_method: codeChallengeMethod,
     state,
-    login_hint: username,
   });
+  if (options.hint !== false) {
+    params.set('login_hint', username);
+  }
 
   const scope = selectScopes(discovery);
   if (scope) {

@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
@@ -143,7 +146,7 @@ export function SchedulesRow({ field, formField, data, errors, readOnly, onField
   return (
     <div data-slot="profile-schedules" className="space-y-3 py-4">
       <div className="space-y-1">
-        <FieldLabel id={ids.labelId} label={formField.label} marker={null} locked={false} />
+        <FieldLabel id={ids.labelId} label={formField.label} marker={null} />
         <p id={ids.descriptionId} className="text-[12.5px] leading-relaxed text-muted-foreground">
           {defaultName === null
             ? t(

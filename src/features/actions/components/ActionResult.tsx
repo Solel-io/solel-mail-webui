@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useTranslation } from 'react-i18next';
@@ -24,7 +27,7 @@ export function ActionResult({ schema, variant, data, onNewAction }: ActionResul
 
   return (
     <div className="space-y-3.5">
-      <div role="status" className="flex items-center gap-3.5 px-1 pb-1 pt-3">
+      <div role="status" className="flex items-center gap-3.5 page-head">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-success-soft text-success">
           <CircleCheck aria-hidden="true" className="size-5" />
         </span>
