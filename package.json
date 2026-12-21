@@ -1,7 +1,7 @@
 {
   "name": "solel-mail-webui",
   "private": true,
-  "version": "2.3.1",
+  "version": "2.3.1-solel.1",
   "stalwart": {
     "minServerVersion": "1.2.4"
   },
