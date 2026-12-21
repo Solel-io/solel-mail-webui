@@ -91,7 +91,6 @@ export default function LoginPage() {
           {t('solel.door.downNote', 'Mail apps with an app password keep working.')}
           {own && (
             <>
-              {' '}
               <DoorLink
                 onClick={() => {
                   clearSignedOut();

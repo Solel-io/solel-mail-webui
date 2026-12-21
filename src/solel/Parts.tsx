@@ -117,7 +117,7 @@ export function FootParts() {
     <nav aria-label={more} className="mt-10 flex flex-col gap-8 min-[1100px]:hidden">
       {groups.map((group, index) => (
         <div key={group.title || `loose-${index}`}>
-          <FootTitle>{group.title || more}</FootTitle>
+          {(group.title || index === 0) && <FootTitle>{group.title || more}</FootTitle>}
           <ul>
             {group.links.map((node) => {
               const isActive = node.viewName === active;

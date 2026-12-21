@@ -89,6 +89,7 @@ const PARTS: Record<string, string> = {
   [SERVER_VIEW]: 'Overview',
   [SETTINGS_VIEW]: 'Settings',
   'x:AccountSettings': 'About you',
+  'x:CalendarSettings': 'Working hours',
   Mailbox: 'Folders',
   'x:OAuthGrant': 'Connected apps',
   'x:SpamTrainingSample': 'Spam training',
@@ -97,6 +98,31 @@ const PARTS: Record<string, string> = {
   'x:OAuthClient': 'Sign-in apps',
   'x:QueuedMessage': 'Queue',
 };
+
+/** Solel//mail's own name for a page, when it has one, so a page is called what its part is called. */
+export function ownName(viewName: string): string | undefined {
+  return PARTS[viewName];
+}
+
+/** Solel//mail's own line under the name of a page, for the pages people open most. */
+const LEDES: Record<string, string> = {
+  'x:AccountSettings': 'Your name, language and time zone, and how your mail is stored.',
+  'x:AppPassword':
+    'A mail app that can’t sign in with Solel//id uses one of these instead. Each is shown once, when you make it.',
+  'x:ApiKey': 'For programs that manage this mailbox.',
+  'x:OAuthGrant': 'Apps that signed in to this mailbox. Delete one to sign it out.',
+  Mailbox: 'The folders in this mailbox.',
+  'x:MailRule': 'Rules for mail as it arrives, applied in order.',
+  VacationResponse: 'A reply sent for you while you’re away.',
+  'x:MaskedEmail': 'Addresses that hide your real one.',
+  'x:Account/User': 'Everyone with a mailbox on this server.',
+  'x:Domain': 'Addresses this server takes mail for.',
+  'x:QueuedMessage': 'Mail waiting to be sent.',
+};
+
+export function ownLede(viewName: string): string | undefined {
+  return LEDES[viewName];
+}
 
 /** Plainer names for a few of the server's groups of pages. */
 const GROUPS: Record<string, string> = {

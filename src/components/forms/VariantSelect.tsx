@@ -77,7 +77,7 @@ function SegmentedVariants({ id, labelledBy, ariaLabel, variants, value, onChang
       aria-disabled={readOnly || undefined}
       onKeyDown={moveRadioFocus}
       className={cn(
-        'inline-flex max-w-full flex-wrap gap-0.5 rounded-full p-1',
+        'inline-flex max-w-full flex-wrap gap-0.5 rounded-3xl p-1 md:rounded-full',
         inPanel ? 'bg-muted-strong' : 'bg-muted',
       )}
     >
@@ -96,7 +96,7 @@ function SegmentedVariants({ id, labelledBy, ariaLabel, variants, value, onChang
               if (!checked) onChange(v.name);
             }}
             className={cn(
-              'inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60',
+              'inline-flex h-11 items-center rounded-full px-3 text-[13px] font-semibold text-muted-foreground md:h-7 outline-none transition-[color,background-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60',
               checked ? 'bg-card text-foreground shadow-tile' : 'hover:text-foreground',
             )}
           >

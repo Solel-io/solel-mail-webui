@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { ReactNode } from 'react';
@@ -32,6 +35,7 @@ export function RemovablePill({ label, onRemove, removeDisabled, children }: Rem
           type="button"
           onClick={onRemove}
           disabled={removeDisabled}
+          data-reach=""
           aria-label={t('field.removeItem', 'Remove {{name}}', { name: label })}
           className="grid size-5 shrink-0 place-items-center rounded-full bg-card text-muted-foreground transition-colors hover:bg-highlight hover:text-highlight-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
         >

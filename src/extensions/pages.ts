@@ -40,6 +40,7 @@ export const PAGES: readonly PageOverride[] = [
       () => import('@/solel/pages/SettingsPage'),
       (m) => m.SettingsPage,
     ),
+    gate: { layout: 'Settings' },
   },
   {
     match: { customComponent: 'LiveDelivery' },

@@ -9,6 +9,7 @@
 
 import { create } from 'zustand';
 import { layoutViewFor } from '@/lib/layout';
+import { areaLabel } from '@/solel/labels';
 import { shapeSchema } from '@/solel/shape';
 import type { Schema, LayoutSubItem } from '@/types/schema';
 
@@ -67,11 +68,11 @@ function walkLayouts(schema: Schema): { viewToSection: Record<string, string>; l
           type: 'link',
           viewName: item.link.viewName,
           section: sectionName,
-          breadcrumb: `${sectionName} > ${item.link.name}`,
+          breadcrumb: `${areaLabel(sectionName)} > ${item.link.name}`,
           icon: item.link.icon,
         });
       } else if ('container' in item) {
-        visit(item.container.items, sectionName, `${sectionName} > ${item.container.name}`);
+        visit(item.container.items, sectionName, `${areaLabel(sectionName)} > ${item.container.name}`);
       }
     }
   }
@@ -122,7 +123,7 @@ function buildSearchIndex(
         type: 'link',
         viewName,
         section,
-        breadcrumb: `${section} > ${display}`,
+        breadcrumb: `${areaLabel(section)} > ${display}`,
         objectType: obj.type,
       });
     }
@@ -142,7 +143,9 @@ function buildSearchIndex(
           type: 'form',
           viewName,
           section,
-          breadcrumb: section ? `${section} > ${display} > ${formSection.title}` : `${display} > ${formSection.title}`,
+          breadcrumb: section
+            ? `${areaLabel(section)} > ${display} > ${formSection.title}`
+            : `${display} > ${formSection.title}`,
         });
       }
 
@@ -156,7 +159,7 @@ function buildSearchIndex(
           type: 'field',
           viewName,
           section,
-          breadcrumb: section ? `${section} > ${display} > ${field.label}` : `${display} > ${field.label}`,
+          breadcrumb: section ? `${areaLabel(section)} > ${display} > ${field.label}` : `${display} > ${field.label}`,
           keywords,
         });
       }

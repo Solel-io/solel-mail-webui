@@ -96,7 +96,7 @@ export function Bar() {
         <Link
           to="/"
           aria-label="Solel//mail"
-          className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          className="flex min-h-11 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
           <MailBrand />
         </Link>

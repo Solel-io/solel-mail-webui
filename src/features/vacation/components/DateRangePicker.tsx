@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { Suspense, useId, useState, useSyncExternalStore } from 'react';
@@ -94,7 +97,7 @@ export function DateRangePicker({ value, onChange, readOnly = false, control }: 
             type="button"
             variant="field"
             disabled={readOnly}
-            className="h-auto min-h-9 flex-1 flex-wrap justify-start gap-x-2 gap-y-0.5 px-3 py-1.5 text-left"
+            className="h-auto min-h-11 flex-1 md:min-h-9 flex-wrap justify-start gap-x-2 gap-y-0.5 px-3 py-1.5 text-left"
           >
             <CalendarRange className="text-dim" aria-hidden="true" />
             <span className={cn(!from && 'text-dim')}>{startText}</span>

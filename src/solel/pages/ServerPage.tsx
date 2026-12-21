@@ -160,15 +160,15 @@ export function ServerPage() {
                     ? undefined
                     : directoryId
                       ? issuer
-                        ? t('solel.server.signInThrough', 'Through {{host}}', { host: issuer })
-                        : t('solel.server.signInOutside', 'Through a sign-in service')
+                        ? t('solel.server.signInThrough', 'Through Solel//id, {{host}}', { host: issuer })
+                        : t('solel.server.signInOutside', 'Through Solel//id')
                       : t('solel.server.signInOwn', 'The server keeps its own passwords')
                 }
                 value={
                   authentication === undefined
                     ? undefined
                     : directoryId
-                      ? t('solel.server.signInService', 'Sign-in service')
+                      ? t('solel.server.signInSetUp', 'Set up')
                       : t('solel.server.signInServer', 'This server')
                 }
                 dot={authentication === undefined ? undefined : 'on'}

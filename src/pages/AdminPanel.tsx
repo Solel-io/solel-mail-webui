@@ -36,7 +36,7 @@ import { getBasePath } from '@/lib/basePath';
 import { Bar } from '@/solel/Bar';
 import { Door, DoorLine } from '@/solel/Door';
 import { Foot } from '@/solel/Foot';
-import { areaLabel, SETTINGS_VIEW } from '@/solel/labels';
+import { areaLabel, partLabel, SETTINGS_VIEW } from '@/solel/labels';
 import { FootParts, SideParts } from '@/solel/Parts';
 import { ACCOUNT_AREA, SERVER_AREA, SETTINGS_AREA } from '@/solel/shape';
 import { signOut } from '@/solel/signIn';
@@ -113,10 +113,11 @@ export default function AdminPanel() {
       }
       label ??= entry.text;
     }
-    const name = label ?? friendlyName(viewName);
-    const title = id === 'new' ? t('form.createTitle', 'Create {{name}}', { name }) : name;
-    return `${title} · ${areaLabel(section)}`;
-  }, [section, viewName, id, searchIndex, t]);
+    const name = partLabel(viewName, label ?? friendlyName(viewName));
+    const one = schema?.lists[viewName]?.singularName ?? name;
+    const title = id === 'new' ? t('form.createTitle', 'Create {{name}}', { name: one }) : name;
+    return title === areaLabel(section) ? title : `${title} · ${areaLabel(section)}`;
+  }, [section, viewName, id, searchIndex, schema, t]);
 
   useDocumentTitle(pageTitle);
 
