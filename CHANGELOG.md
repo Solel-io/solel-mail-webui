@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
-## Solel//mail - 2026-12-21
+## [2.3.1-solel.1] - 2026-12-21
 
-Changes by Solel//io to Stalwart's web interface 2.3.1. The entries below this one are Stalwart Labs' own.
+Solel//mail: changes by Solel//io to Stalwart's web interface 2.3.1. The entries below this one are Stalwart Labs' own.
 
 ### Changed
 - Redrawn as Solel//mail: Solel's Daybreak colours, typefaces and wording, a bar with a switch between "Your mailbox" and "Server", and a bare list of parts.
