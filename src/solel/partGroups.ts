@@ -5,7 +5,7 @@
  */
 
 import type { NavNode } from '@/components/layout/navTree';
-import { groupLabel } from './labels';
+import { groupLabel, nameInSentence } from './labels';
 
 export type LinkNode = Extract<NavNode, { kind: 'link' }>;
 
@@ -27,7 +27,7 @@ export function partGroups(nodes: NavNode[], visible: (viewName: string) => bool
     loose = [];
   };
   const visit = (node: Extract<NavNode, { kind: 'container' }>, prefix: string) => {
-    const title = prefix ? `${prefix}, ${groupLabel(node.name).toLowerCase()}` : groupLabel(node.name);
+    const title = prefix ? `${prefix}, ${nameInSentence(groupLabel(node.name))}` : groupLabel(node.name);
     const links = node.children.filter((child): child is LinkNode => child.kind === 'link' && visible(child.viewName));
     if (links.length === 1 && !prefix) loose.push(links[0]);
     else if (links.length > 0) {
