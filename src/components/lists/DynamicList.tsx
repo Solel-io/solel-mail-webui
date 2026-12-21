@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { Suspense, useState, type ReactNode } from 'react';
@@ -11,7 +14,6 @@ import { Loader2, Plus, Table2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
-import { EnterpriseUpsell } from '@/components/common/EnterpriseUpsell';
 import { useIsCommunity, usePermissionCheckers } from '@/hooks/usePermissions';
 import { useResolvedView } from '@/hooks/useResolvedView';
 import { withDestroyContentsNotice } from '@/lib/destroyContents';
@@ -219,10 +221,10 @@ function ListHeader({
   const canCreate =
     !createBlocked && obj.objectType.type === 'object' && checkers.hasObjectPermission(obj.permissionPrefix, 'Create');
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 px-1 pb-1 pt-3">
+    <div className="flex flex-wrap items-end justify-between gap-4 page-head">
       <div className="min-w-0">
         <h1 className="page-title">{list.title}</h1>
-        {list.subtitle && <p className="mt-1 text-sm text-muted-foreground">{list.subtitle}</p>}
+        {list.subtitle && <p className="mt-3 text-base text-muted-foreground">{list.subtitle}</p>}
         {ownAccount && <OwnAccountNote name={ownAccount} />}
       </div>
       <div className="flex flex-wrap items-center gap-3">
@@ -249,7 +251,6 @@ function DynamicListView({ viewName, schema, resolved, list, account, switcher }
   const viewToSection = useSchemaStore((s) => s.viewToSection);
   const checkers = usePermissionCheckers();
   const isCommunity = useIsCommunity();
-  const [upsellOpen, setUpsellOpen] = useState(false);
   const [confirm, setConfirm] = useState<PendingConfirm | null>(null);
   const [actionDialog, setActionDialog] = useState<{
     dialog: ItemActionDialog;
@@ -468,7 +469,6 @@ function DynamicListView({ viewName, schema, resolved, list, account, switcher }
                         if (dialog) setActionDialog({ dialog, row: item });
                         else confirmItemAction(entry, id, label);
                       }}
-                      onLocked={() => setUpsellOpen(true)}
                       disabled={actions.pending}
                     />
                   );
@@ -523,8 +523,6 @@ function DynamicListView({ viewName, schema, resolved, list, account, switcher }
       />
 
       {actionDialog && <actionDialog.dialog.component row={actionDialog.row} onClose={() => setActionDialog(null)} />}
-
-      <EnterpriseUpsell open={upsellOpen} onClose={() => setUpsellOpen(false)} />
     </div>
   );
 }

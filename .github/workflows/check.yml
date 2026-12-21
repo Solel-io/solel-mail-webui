@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Solel//io
+#
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm run lint
+
+      - run: npm run format:check
+
+      - name: No Enterprise-only code
+        run: |
+          if grep -rIl --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude-dir=LICENSES \
+            -E 'SPDX-License-Identifier: LicenseRef-SEL\s*$' . ; then
+            echo "::error::These files are under the Stalwart Enterprise License only and must not be in Solel//mail."
+            exit 1
+          fi
+
+      - run: npm run build

@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { Link } from 'react-router-dom';
@@ -46,10 +49,10 @@ export function MailRulesPage({ viewName, section }: PageProps) {
 
   return (
     <div className="space-y-3.5">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-1 pb-1 pt-3">
+      <div className="flex flex-wrap items-end justify-between gap-4 page-head">
         <div className="min-w-0">
           <h1 className="page-title">{list.title}</h1>
-          {list.subtitle && <p className="mt-1 text-sm text-muted-foreground">{list.subtitle}</p>}
+          {list.subtitle && <p className="mt-3 text-base text-muted-foreground">{list.subtitle}</p>}
         </div>
         {allowed.create && accountId && (
           <Button asChild>

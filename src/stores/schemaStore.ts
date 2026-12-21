@@ -1,11 +1,15 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { create } from 'zustand';
 import { layoutViewFor } from '@/lib/layout';
+import { shapeSchema } from '@/solel/shape';
 import type { Schema, LayoutSubItem } from '@/types/schema';
 
 export interface SearchIndexEntry {
@@ -168,7 +172,8 @@ export const useSchemaStore = create<SchemaState>()((set) => ({
   viewToSection: {},
   searchIndex: [],
 
-  setSchema: (schema) => {
+  setSchema: (served) => {
+    const schema = shapeSchema(served);
     const { viewToSection, linkEntries } = walkLayouts(schema);
     const searchIndex = buildSearchIndex(schema, viewToSection, linkEntries);
     set({

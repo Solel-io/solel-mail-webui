@@ -1,105 +1,113 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Rewritten for Solel//mail in December 2026: no address step, sign-in goes straight to Solel//id.
  */
 
-import { type FormEvent, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Loader2 } from 'lucide-react';
 
-import Logo from '@/components/common/Logo';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { startAuthFlow } from '@/services/auth/oauth';
-import { errorMessage } from '@/lib/jmapErrors';
-import { LOGIN_HINT_PARAM, parseLoginHint } from '@/lib/loginHint';
-import { useAuthStore } from '@/stores/authStore';
+import { Door, DoorLine, DoorLink } from '@/solel/Door';
+import { clearSignedOut, findDoor, wasSignedOut, type Door as FoundDoor } from '@/solel/signIn';
+
+type Stage =
+  /** Asking the server where sign-in happens, then leaving for it. */
+  | { at: 'going' }
+  /** The person signed out here; wait to be asked before going anywhere. */
+  | { at: 'out' }
+  /** Solel//id isn't answering. `own` is the server's own sign-in, when it offered one. */
+  | { at: 'down'; own: FoundDoor | null };
 
 export default function LoginPage() {
   const { t } = useTranslation();
   const location = useLocation();
   const originalPath = (location.state as { from?: string } | null)?.from ?? null;
-  const [searchParams] = useSearchParams();
-  const [hint] = useState(() => parseLoginHint(searchParams.get(LOGIN_HINT_PARAM)));
-  const [username, setUsername] = useState(hint);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const sessionExpired = useAuthStore((s) => s.sessionExpired);
+  const [stage, setStage] = useState<Stage>(() => (wasSignedOut() ? { at: 'out' } : { at: 'going' }));
+  const [busy, setBusy] = useState(false);
+  const started = useRef(false);
 
   useDocumentTitle(t('login.title', 'Sign in'));
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    const trimmed = username.trim();
-    if (!trimmed) return;
-
-    setError(null);
-    setLoading(true);
-
+  const go = useCallback(async () => {
+    setBusy(true);
     try {
-      await startAuthFlow(trimmed, originalPath);
-    } catch (err) {
-      setError(errorMessage(err, t('login.error', 'An unexpected error occurred')));
-      setLoading(false);
+      const door = await findDoor();
+      if (!door.outside) {
+        setStage({ at: 'down', own: door });
+        return;
+      }
+      clearSignedOut();
+      await startAuthFlow(door.name, originalPath, { discovery: door.discovery, hint: false });
+    } catch {
+      setStage({ at: 'down', own: null });
+    } finally {
+      setBusy(false);
     }
+  }, [originalPath]);
+
+  useEffect(() => {
+    if (started.current || stage.at !== 'going') return;
+    started.current = true;
+    void go();
+  }, [go, stage.at]);
+
+  if (stage.at === 'going') {
+    return (
+      <Door role="status" title={t('solel.door.going', 'One moment.')}>
+        <DoorLine label={t('solel.door.goingLine', 'Taking you to Solel//id')} busy />
+      </Door>
+    );
   }
 
+  if (stage.at === 'out') {
+    return (
+      <Door
+        role="status"
+        title={t('solel.door.out', 'You’re signed out.')}
+        lede={t('solel.door.outLede', 'Solel//mail has let go of this browser. Your mail is safe and still arriving.')}
+      >
+        <DoorLine label={t('solel.door.signIn', 'Sign in again')} busy={busy} onGo={() => void go()} />
+      </Door>
+    );
+  }
+
+  const own = stage.own;
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4 py-10">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(48rem_22rem_at_50%_-4rem,var(--highlight),transparent_72%)]"
-        aria-hidden="true"
-      />
-      <div className="tile relative w-full max-w-[400px] px-7 pb-8 pt-9 sm:px-9">
-        <div className="flex justify-center text-foreground">
-          <Logo />
-        </div>
-
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div className="space-y-1.5 text-center">
-            <h1 className="page-title">{t('login.title', 'Sign in')}</h1>
-            <p className="text-sm text-muted-foreground">{t('login.prompt', 'Enter your account name to continue')}</p>
-          </div>
-
-          <Input
-            id="username"
-            type="text"
-            autoComplete="username"
-            autoFocus={!hint}
-            placeholder={t('login.usernamePlaceholder', 'user@example.com')}
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            disabled={loading}
-            aria-label={t('login.prompt', 'Enter your account name to continue')}
-            className="h-11 rounded-full px-5"
-          />
-
-          {error && (
-            <p className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive" role="alert">
-              {error}
-            </p>
+    <Door
+      role="alert"
+      title={t('solel.door.down', 'Nobody’s at the door.')}
+      lede={t(
+        'solel.door.downLede',
+        'Solel//id isn’t answering, so Solel//mail can’t sign you in. Your mail is safe and still arriving.',
+      )}
+      note={
+        <>
+          {t('solel.door.downNote', 'Mail apps with an app password keep working.')}
+          {own && (
+            <>
+              {' '}
+              <DoorLink
+                onClick={() => {
+                  clearSignedOut();
+                  void startAuthFlow(own.name, originalPath, { discovery: own.discovery, hint: false }).catch(() =>
+                    setStage({ at: 'down', own: null }),
+                  );
+                }}
+              >
+                {t('solel.door.ownSignIn', 'Look after this server? Sign in on the server itself')}
+              </DoorLink>
+            </>
           )}
-          {!error && sessionExpired && (
-            <p className="rounded-xl bg-info-soft px-4 py-3 text-center text-sm text-info" role="status">
-              {t('errors.sessionExpired', 'Your session has expired. Please sign in again.')}
-            </p>
-          )}
-
-          <Button type="submit" size="lg" className="w-full" autoFocus={!!hint} disabled={loading || !username.trim()}>
-            {loading ? (
-              <Loader2 className="animate-spin" />
-            ) : (
-              <>
-                {t('login.continue', 'Continue')}
-                <ArrowRight />
-              </>
-            )}
-          </Button>
-        </form>
-      </div>
-    </div>
+        </>
+      }
+    >
+      <DoorLine label={t('solel.door.again', 'Try again')} busy={busy} onGo={() => void go()} />
+    </Door>
   );
 }

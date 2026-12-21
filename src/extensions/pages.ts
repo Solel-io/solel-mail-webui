@@ -1,15 +1,13 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { lazyPage } from '@/extensions/lazy';
-// SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
-// SPDX-License-Identifier: LicenseRef-SEL
-import { SEL_PAGES } from '@/extensions/pages.sel';
-// SPDX-SnippetEnd
 import { resolveObject } from '@/lib/schemaResolver';
 import type { PermissionCheckers } from '@/lib/permissions';
 import type { ObjectMatch, PageComponent, PageGate, PageMode, PageOverride, RouteMatch } from '@/extensions/types';
@@ -20,6 +18,29 @@ export const CUSTOM_COMPONENT_PREFIX = 'CustomComponent/';
 const ALL_MODES: readonly PageMode[] = ['list', 'create', 'edit', 'detail', 'singleton'];
 
 export const PAGES: readonly PageOverride[] = [
+  {
+    match: { customComponent: 'Mailbox' },
+    component: lazyPage(
+      () => import('@/solel/pages/MailboxPage'),
+      (m) => m.MailboxPage,
+    ),
+    gate: { permission: 'sysAccountSettingsGet', backingObject: 'x:AccountSettings' },
+  },
+  {
+    match: { customComponent: 'Dashboard' },
+    component: lazyPage(
+      () => import('@/solel/pages/ServerPage'),
+      (m) => m.ServerPage,
+    ),
+    gate: { permission: 'sysAccountQuery', backingObject: 'x:Account' },
+  },
+  {
+    match: { customComponent: 'Settings' },
+    component: lazyPage(
+      () => import('@/solel/pages/SettingsPage'),
+      (m) => m.SettingsPage,
+    ),
+  },
   {
     match: { customComponent: 'LiveDelivery' },
     component: lazyPage(
@@ -92,11 +113,6 @@ export const PAGES: readonly PageOverride[] = [
       (m) => m.SenderListPage,
     ),
   },
-  // SPDX-SnippetBegin
-  // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
-  // SPDX-License-Identifier: LicenseRef-SEL
-  ...SEL_PAGES,
-  // SPDX-SnippetEnd
 ];
 
 export interface RoutePage {

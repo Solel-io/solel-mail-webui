@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useId } from 'react';
@@ -58,9 +61,9 @@ function ActionGroupSection({
 export function ActionPicker({ title, subtitle, groups, disabled, onPick }: ActionPickerProps) {
   return (
     <div className="space-y-3.5">
-      <div className="px-1 pb-1 pt-3">
+      <div className="page-head">
         <h1 className="page-title">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+        {subtitle && <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>}
       </div>
       <div className="space-y-6">
         {groups.map((group) => (

@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { MouseEvent, ReactNode } from 'react';
@@ -42,7 +45,7 @@ interface ListTableProps {
   busy: boolean;
 }
 
-const BODY_CELL = 'px-3.5 py-2.5 first:pl-5 last:pr-5 align-middle max-sm:p-0';
+const BODY_CELL = 'px-3.5 py-2.5 first:pl-3 last:pr-3 align-middle max-sm:p-0';
 
 const NARROW_ROW =
   'max-sm:flex max-sm:flex-wrap max-sm:items-start max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:px-4 max-sm:py-3';

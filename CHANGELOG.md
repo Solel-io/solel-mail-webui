@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Solel//mail - 2026-12-21
+
+Changes by Solel//io to Stalwart's web interface 2.3.1. The entries below this one are Stalwart Labs' own.
+
+### Changed
+- Redrawn as Solel//mail: Solel's Daybreak colours, typefaces and wording, a bar with a switch between "Your mailbox" and "Server", and a bare list of parts.
+- Sign-in goes straight to Solel//id, with pages of its own for when Solel//id is not answering or a sign-in does not finish.
+
+### Added
+- An overview of your mailbox, an overview of the server, and one page listing every server setting.
+- A line at the foot of every page that links to the source.
+
+### Removed
+- Everything under the Stalwart Enterprise License only: the dashboard, live tracing and the marked Enterprise snippets. Pages and fields that need an Enterprise licence are hidden.
+
 ## [2.3.1] - 2026-12-16
 
 ### Fixed

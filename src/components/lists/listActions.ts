@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { recordRights } from '@/lib/recordRights';
@@ -19,7 +22,7 @@ export interface ActionPermissions {
 
 export type ResolvedItemAction =
   | { key: string; kind: 'separator' }
-  | { key: string; kind: 'navigate'; label: string; objectName: string; fieldName?: string; locked: boolean }
+  | { key: string; kind: 'navigate'; label: string; objectName: string; fieldName?: string }
   | { key: string; kind: 'mutation'; action: Extract<ItemAction, { type: 'delete' | 'setProperty' }> };
 
 function actionIdentity(action: ItemAction | MassAction): string {
@@ -78,15 +81,14 @@ export function resolveItemActions(
       case 'query': {
         const target = resolveObject(schema, action.objectName);
         if (!target) break;
-        const locked = !!target.enterprise && perms.isCommunity;
-        if (!locked && !perms.hasObjectPermission(target.permissionPrefix, 'Get')) break;
+        if (target.enterprise && perms.isCommunity) break;
+        if (!perms.hasObjectPermission(target.permissionPrefix, 'Get')) break;
         out.push({
           key,
           kind: 'navigate',
           label: action.label,
           objectName: action.objectName,
           fieldName: action.type === 'query' ? action.fieldName : undefined,
-          locked,
         });
         break;
       }

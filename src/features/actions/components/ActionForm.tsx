@@ -1,13 +1,17 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Zap } from 'lucide-react';
+import { Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { BackLink } from '@/solel/Page';
 import { FieldRow } from '@/components/forms/FieldRow';
 import { FormSectionCard } from '@/components/forms/FormSections';
 import { FormProvider } from '@/components/forms/FormProvider';
@@ -55,25 +59,16 @@ export function ActionForm({ schema, variant, initialData, onSubmit, onBack }: A
 
   return (
     <form
-      className="mx-auto max-w-5xl space-y-3.5"
+      className="max-w-5xl space-y-3.5"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
         handleSubmit();
       }}
     >
-      <div className="flex items-start gap-3.5 px-1 pb-1 pt-3">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-lg"
-          className="shrink-0"
-          onClick={onBack}
-          aria-label={t('common.back', 'Back')}
-        >
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </Button>
-        <h1 className="page-title min-w-0 flex-1 break-words pt-1">{variant.label}</h1>
+      <div className="page-head">
+        <BackLink label={t('common.back', 'Back')} onClick={onBack} />
+        <h1 className="page-title break-words">{variant.label}</h1>
       </div>
 
       <FormProvider schema={schema} mode="create">

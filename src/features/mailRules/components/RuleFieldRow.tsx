@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { ComponentType } from 'react';
@@ -29,7 +32,7 @@ export function RuleFieldRow({ field, formField, value, onChange, error, Edit }:
       className={cn('py-4', inline ? 'grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 gap-y-2' : 'field-grid')}
     >
       <div className={cn('min-w-0 space-y-1', !inline && '@xl:pt-2')}>
-        <FieldLabel id={ids.labelId} htmlFor={ids.inputId} label={formField.label} marker={null} locked={false} />
+        <FieldLabel id={ids.labelId} htmlFor={ids.inputId} label={formField.label} marker={null} />
         {field.description && (
           <div id={ids.descriptionId}>
             <Markdown source={field.description} className="text-[12.5px] leading-relaxed text-muted-foreground" />

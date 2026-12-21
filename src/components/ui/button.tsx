@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import * as React from 'react';
@@ -15,9 +18,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover',
+        default: 'btn-flare',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive-hover',
-        outline: 'bg-card text-foreground shadow-tile hover:shadow-lift',
+        outline: 'btn-quiet',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-highlight hover:text-highlight-foreground',
         ghost: 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
         link: 'text-brand-text underline-offset-4 hover:underline',
@@ -28,12 +31,12 @@ const buttonVariants = cva(
           'field-surface rounded-lg font-normal text-foreground focus-visible:ring-4 focus-visible:ring-highlight focus-visible:ring-offset-0 focus-visible:inset-ring-[1.5px] focus-visible:inset-ring-ring focus-visible:aria-invalid:inset-ring-destructive',
       },
       size: {
-        default: 'h-9 px-4 py-2',
-        sm: 'h-8 px-3.5 text-[13px]',
+        default: 'h-11 px-[18px] md:h-9 md:px-4',
+        sm: 'h-11 px-3.5 text-[13px] md:h-[34px]',
         lg: 'h-11 px-7',
-        icon: 'h-9 w-9',
-        'icon-sm': 'h-8 w-8',
-        'icon-lg': 'h-10 w-10',
+        icon: 'h-11 w-11 md:h-9 md:w-9',
+        'icon-sm': 'h-11 w-11 md:h-8 md:w-8',
+        'icon-lg': 'h-11 w-11 md:h-10 md:w-10',
       },
     },
     defaultVariants: {

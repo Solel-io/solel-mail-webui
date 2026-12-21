@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import type { KeyboardEvent } from 'react';
@@ -168,7 +171,6 @@ export function VariantSelect({
           htmlFor={segmented ? undefined : ids.inputId}
           label={label || t('field.type', 'Type')}
           marker={null}
-          locked={false}
         />
       </div>
       <div className="min-w-0">

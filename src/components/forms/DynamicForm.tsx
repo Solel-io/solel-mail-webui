@@ -1,14 +1,18 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Check, Loader2, RefreshCw, Trash2 } from 'lucide-react';
+import { Check, Loader2, RefreshCw, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { BackLink } from '@/solel/Page';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { FloatingActionBar, FloatingActionDivider, FloatingActionDot } from '@/components/common/FloatingActionBar';
 import { useCanAccess } from '@/hooks/usePermissions';
@@ -302,27 +306,16 @@ export function DynamicForm({
   const subtitle = (model.parentForm ?? model.variantForm)?.subtitle;
   const errorText = state.generalError ?? loadError;
   const header = (
-    <div className="flex items-start gap-3.5 px-1 pb-1 pt-3">
-      <Button
-        type="button"
-        variant="outline"
-        size="icon-lg"
-        className="shrink-0"
-        onClick={model.goBack}
-        aria-label={t('common.back', 'Back')}
-      >
-        <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-      </Button>
-      <div className="min-w-0 flex-1 pt-1">
-        <h1 className="page-title break-words">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
-      </div>
+    <div className="page-head">
+      {!isSingleton && <BackLink label={t('common.back', 'Back')} onClick={model.goBack} />}
+      <h1 className="page-title break-words">{title}</h1>
+      {subtitle && <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>}
     </div>
   );
 
   if (model.loadFailed) {
     return (
-      <div className="mx-auto max-w-5xl space-y-5">
+      <div className="max-w-5xl space-y-5">
         {header}
         <div className="rounded-xl bg-destructive-soft p-4" role="alert">
           <p className="whitespace-pre-line text-sm text-destructive">{loadError}</p>

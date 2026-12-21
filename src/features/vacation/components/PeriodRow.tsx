@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useTranslation } from 'react-i18next';
@@ -22,13 +25,7 @@ export function PeriodRow({ formField, data, errors, readOnly, onFieldChange }: 
   return (
     <div data-slot="field-row" className="field-grid py-4">
       <div className="min-w-0 space-y-1 @xl:pt-2">
-        <FieldLabel
-          id={ids.labelId}
-          htmlFor={ids.inputId}
-          label={t('vacation.period', 'Period')}
-          marker={null}
-          locked={false}
-        />
+        <FieldLabel id={ids.labelId} htmlFor={ids.inputId} label={t('vacation.period', 'Period')} marker={null} />
         <p id={ids.descriptionId} className="text-[12.5px] leading-relaxed text-muted-foreground">
           {t(
             'vacation.periodHelp',

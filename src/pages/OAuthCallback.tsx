@@ -1,14 +1,16 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
-import { Loader2 } from 'lucide-react';
+import { Door, DoorLine } from '@/solel/Door';
 
 import { useAuthStore } from '@/stores/authStore';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -114,25 +116,20 @@ export default function OAuthCallback() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <div className="tile w-full max-w-sm space-y-5 px-7 py-8 text-center">
-          <p className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive" role="alert">
-            {error}
-          </p>
-          <Button asChild variant="secondary">
-            <a href={`${getBasePath()}/login`}>{t('oauth.backToLogin', 'Back to login')}</a>
-          </Button>
-        </div>
-      </div>
+      <Door
+        role="alert"
+        title={t('solel.door.failed', 'That didn’t finish.')}
+        lede={t('solel.door.failedLede', 'Solel//id didn’t sign you in, so nothing has changed.')}
+        note={error}
+      >
+        <DoorLine label={t('solel.door.again', 'Try again')} href={`${getBasePath()}/login`} />
+      </Door>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-3" role="status">
-        <Loader2 className="h-7 w-7 animate-spin text-brand-text" aria-hidden="true" />
-        <p className="text-sm text-muted-foreground">{t('oauth.processing', 'Completing sign in...')}</p>
-      </div>
-    </div>
+    <Door role="status" title={t('solel.door.going', 'One moment.')}>
+      <DoorLine label={t('solel.door.finishing', 'Letting you in')} busy />
+    </Door>
   );
 }

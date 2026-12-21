@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useId, useState } from 'react';
@@ -36,8 +39,8 @@ export function DeliveryTraceForm({ target, onTargetChange, starting, onStart }:
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-3.5 pt-6">
-      <div className="space-y-1 px-1 pb-1 pt-3">
+    <div className="max-w-2xl space-y-3.5">
+      <div className="space-y-1 page-head">
         <h1 className="page-title">{t('deliveryTrace.title', 'Delivery Trace')}</h1>
         <p className="text-sm text-muted-foreground">
           {t(

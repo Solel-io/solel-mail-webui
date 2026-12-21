@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { useEffect, useId, useState } from 'react';
@@ -189,7 +192,6 @@ export function BookingWhenRow({ data, errors, readOnly, onFieldChange }: FieldR
             htmlFor={pageIds.inputId}
             label={t('booking.page', 'Booking page')}
             marker="required"
-            locked={false}
           />
           <p id={pageIds.descriptionId} className="text-[12.5px] leading-relaxed text-muted-foreground">
             {t('booking.pageHelp', 'The page sets the hosts, the meeting lengths and the questions.')}
@@ -240,7 +242,6 @@ export function BookingWhenRow({ data, errors, readOnly, onFieldChange }: FieldR
             htmlFor={startIds.inputId}
             label={t('booking.startLabel', 'Date and time')}
             marker="required"
-            locked={false}
           />
         </div>
         <div className="min-w-0 space-y-2">

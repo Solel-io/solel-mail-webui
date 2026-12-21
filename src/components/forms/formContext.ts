@@ -1,7 +1,10 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Solel//io
  *
- * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Changed for Solel//mail in December 2026.
  */
 
 import { createContext, useContext } from 'react';
@@ -93,10 +96,6 @@ export function usePlaceholders(): Readonly<Record<string, string>> {
 export function usePlaceholder(name: string): string | undefined {
   const placeholders = useContext(PlaceholderContext);
   return Object.hasOwn(placeholders, name) ? placeholders[name] : undefined;
-}
-
-export function isEnterpriseLockedIn(ctx: FormContextValue, enterprise: boolean | undefined): boolean {
-  return !!enterprise && ctx.isCommunity;
 }
 
 export function fieldDomId(idPrefix: string, path: readonly string[]): string {
