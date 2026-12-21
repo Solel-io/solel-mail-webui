@@ -99,6 +99,22 @@ export const PAGES: readonly PageOverride[] = [
     ),
   },
   {
+    match: { object: 'x:AppPassword' },
+    modes: ['list'],
+    component: lazyPage(
+      () => import('@/solel/pages/AppPasswordsPage'),
+      (m) => m.AppPasswordsPage,
+    ),
+  },
+  {
+    match: { object: 'x:Domain' },
+    modes: ['list'],
+    component: lazyPage(
+      () => import('@/solel/pages/DomainsPage'),
+      (m) => m.DomainsPage,
+    ),
+  },
+  {
     match: { object: 'x:BlockedSender' },
     modes: ['list', 'create', 'edit', 'detail'],
     component: lazyPage(

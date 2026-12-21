@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.3.1-solel.2] - 2026-12-21
+
+Solel//mail: changes by Solel//io to Stalwart's web interface 2.3.1.
+
+### Added
+- App passwords, as a page of Solel//mail's own: each one with the day it was made and a way to delete it, a line to make one by name, and the new password shown once with a way to copy it. The server's full form stays, for an end date or a limit on where a password works.
+- Domains, as a page of Solel//mail's own: how each domain signs in, how many mailboxes it has, and whether its DNS is in place. Opening a domain lists its MX, SPF, DKIM and DMARC records and says whether each is published. The records wanted come from the server's zone file; what is published is looked up from the browser with the public resolver 1.1.1.1, as the server has no call for it.
+
 ## [2.3.1-solel.1] - 2026-12-21
 
 Solel//mail: changes by Solel//io to Stalwart's web interface 2.3.1. The entries below this one are Stalwart Labs' own.
